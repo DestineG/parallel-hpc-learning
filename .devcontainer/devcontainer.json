@@ -1,0 +1,20 @@
+{
+    "name": "Ubuntu C Dev Container",
+    "image": "mcr.microsoft.com/devcontainers/base:jammy",
+
+    // 容器创建后自动安装 C 开发工具
+    "postCreateCommand": "apt-get update && apt-get install -y gcc make gdb",
+
+    // 配置 VSCode 插件
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",  // 支持 C/C++ 调试
+                "twxs.cmake"            // 可选：如果以后用 CMake
+            ]
+        }
+    },
+
+    // 设置容器默认用户为 root，方便安装软件
+    "remoteUser": "root"
+}
