@@ -1,0 +1,18 @@
+# 默认目标，可通过 make TARGET=xxx 指定
+TARGET ?= MinWorkExampleMPI
+SRC = $(TARGET).c
+
+# 默认目标
+all: $(TARGET)
+
+# 编译目标
+$(TARGET): $(SRC)
+	mpicc $(SRC) -o $(TARGET)
+
+# 清理
+clean:
+	rm -f *.o $(TARGET)
+
+# 完全清理
+distclean: clean
+	rm -f Makefile

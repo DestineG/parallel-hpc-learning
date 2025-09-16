@@ -1,0 +1,21 @@
+# 默认目标
+default: all
+
+# 自动查找所有 SendRecv*.c 文件
+SRCS := $(wildcard SendRecv*.c)
+# 对应的可执行文件
+PROGS := $(SRCS:.c=)
+
+# all 目标
+all: $(PROGS)
+
+# 通用编译规则
+%: %.c
+	mpicc $< -o $@
+
+# 清理
+clean:
+	rm -f $(PROGS) *.o
+
+distclean: clean
+	rm -f Makefile
